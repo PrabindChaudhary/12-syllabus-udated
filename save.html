@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NEB Syllabus — DBMS & C Programming</title>
+  <meta name="description" content="NEB-aligned study website for Database Management System (Unit 1) and C Programming (Unit 4)." />
+  <style>
+    :root{ --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --ink:#e6eef8; --accent:#22d3ee; --accent2:#a78bfa }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,#071029 0%, #081427 60%); color:var(--ink)}
+    .wrap{display:grid; grid-template-columns:320px 1fr; grid-template-rows:auto 1fr; min-height:100vh}
+    header{grid-column:1/3; display:flex; align-items:center; gap:12px; padding:18px 22px; background:linear-gradient(90deg,var(--card), #071228); border-bottom:1px solid rgba(255,255,255,.03)}
+    header h1{margin:0; font-size:20px}
+    header .meta{color:var(--muted); font-size:13px}
+    nav{padding:18px; border-right:1px solid rgba(255,255,255,.03); background:linear-gradient(180deg,#061226,#071428); position:sticky; top:0; height:100vh; overflow:auto}
+    nav h2{font-size:16px; color:var(--accent2); margin:0 0 12px}
+    .toc{list-style:none; padding:0; margin:0}
+    .toc li{margin:8px 0}
+    .toc a{color:var(--muted); text-decoration:none; font-size:14px}
+    main{padding:28px; overflow:auto}
+    .container{max-width:1100px; margin:auto; display:grid; gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.03); border-radius:12px; padding:18px}
+    h2{margin:0 0 8px; color:var(--accent)}
+    h3{color:var(--accent2); margin:10px 0}
+    p, li{color:#cfe6fa}
+    ul{margin:6px 0 12px 20px}
+    pre{background:#031322; padding:12px; border-radius:8px; overflow:auto; color:#dff8ff}
+    code{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, 'Courier New', monospace}
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px}
+    .note{background:linear-gradient(90deg, rgba(34,211,238,.06), rgba(167,139,250,.04)); padding:10px; border-radius:8px; border-left:4px solid var(--accent)}
+    .diagram{width:100%; border-radius:8px; background:#061424; padding:12px; border:1px solid rgba(255,255,255,.02)}
+    footer{grid-column:1/3; text-align:center; padding:12px; color:var(--muted); font-size:13px}
+    .small{font-size:13px; color:var(--muted)}
+    @media (max-width:980px){ .wrap{grid-template-columns:1fr} nav{position:relative; height:auto} main{padding:18px} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="display:flex;flex-direction:column">
+        <h1>NEB — Database Management System (Unit 1) &amp; C Programming (Unit 4)</h1>
+        <div class="meta">Complete syllabus-aligned notes, examples &amp; code snippets</div>
+      </div>
+      <div style="margin-left:auto" class="small">Printable • Mobile‑friendly • Student edition</div>
+    </header>
+
+    <nav>
+      <h2>Contents</h2>
+      <ul class="toc">
+        <li><a href="#data-info">Data &amp; Information</a></li>
+        <li><a href="#db-purpose">Database &amp; Purpose</a></li>
+        <li><a href="#terminologies">Terminologies</a></li>
+        <li><a href="#datatypes">Data Types</a></li>
+        <li><a href="#dictionary">Data Dictionary</a></li>
+        <li><a href="#dbms">DBMS (Intro/Objectives/Pros-Cons)</a></li>
+        <li><a href="#models">Database Models</a></li>
+        <li><a href="#integrity">Integrity Constraints &amp; Keys</a></li>
+        <li><a href="#normalization">Normalization (1NF,2NF,3NF)</a></li>
+        <li><a href="#centralized">Centralized vs Distributed</a></li>
+        <li><a href="#security">Database Security</a></li>
+        <li><a href="#dba">DBA &amp; Roles</a></li>
+        <li><a href="#er">ER Diagrams</a></li>
+        <li><a href="#sql">SQL (DDL &amp; DML)</a></li>
+        <li style="margin-top:12px; font-weight:700; color:var(--accent)">C Programming</li>
+        <li><a href="#functions">Functions</a></li>
+        <li><a href="#structure-union">Structure &amp; Union</a></li>
+        <li><a href="#pointers">Pointers</a></li>
+        <li><a href="#file-handling">File Handling</a></li>
+        <li><a href="#typedef">typedef</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <div class="container">
+
+        <section id="data-info" class="card">
+          <h2>Data &amp; Information</h2>
+          <p><strong>Data</strong> are raw facts — numbers, text, measurements. <strong>Information</strong> is data processed and given context so it becomes meaningful.</p>
+          <h3>Features of Good Information</h3>
+          <ul>
+            <li>Accuracy — correct and free from error</li>
+            <li>Relevance — useful for decision making</li>
+            <li>Timeliness — available when needed</li>
+            <li>Completeness — contains all required data</li>
+            <li>Consistency — same data across systems</li>
+          </ul>
+          <div class="note">NEB tip: When answering theory, always link features to examples (e.g., "timeliness matters in stock trading").</div>
+        </section>
+
+        <section id="db-purpose" class="card">
+          <h2>Database &amp; Its Purpose</h2>
+          <p>A <strong>database</strong> is a structured collection of data stored electronically. Databases allow efficient storage, retrieval, update and management of data for applications.</p>
+          <h3>Primary Purposes</h3>
+          <ul>
+            <li>Organized storage of large volumes of data</li>
+            <li>Support concurrent access by multiple users</li>
+            <li>Maintain integrity and avoid redundancy</li>
+            <li>Provide security, backup and recovery</li>
+          </ul>
+        </section>
+
+        <section id="terminologies" class="card">
+          <h2>Terminologies in Database</h2>
+          <div class="grid">
+            <div>
+              <h3>Table / Relation</h3>
+              <p>Collection of rows (tuples) and columns (attributes) representing an entity.</p>
+            </div>
+            <div>
+              <h3>Field / Attribute</h3>
+              <p>Named column in a table defining a property (e.g., <code>name</code>, <code>age</code>).</p>
+            </div>
+            <div>
+              <h3>Record / Tuple</h3>
+              <p>A single row in a table; ordered set of attribute values describing one instance.</p>
+            </div>
+            <div>
+              <h3>Object</h3>
+              <p>In object‑oriented databases, an entity that bundles data (state) and behaviour (methods).</p>
+            </div>
+            <div>
+              <h3>Keys</h3>
+              <p>Attributes used to identify tuples: <em>primary key</em>, <em>candidate key</em>, <em>foreign key</em>, <em>composite key</em>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="datatypes" class="card">
+          <h2>Data Types</h2>
+          <p>Common SQL data types and when to use them:</p>
+          <ul>
+            <li><strong>INT, BIGINT</strong> — integer numbers</li>
+            <li><strong>DECIMAL(p,s), FLOAT</strong> — exact / approximate numbers</li>
+            <li><strong>CHAR(n), VARCHAR(n)</strong> — fixed / variable-length text</li>
+            <li><strong>TEXT</strong> — long text</li>
+            <li><strong>DATE, TIME, DATETIME, TIMESTAMP</strong> — date and time values</li>
+            <li><strong>BLOB</strong> — binary large objects (images, files)</li>
+          </ul>
+        </section>
+
+        <section id="dictionary" class="card">
+          <h2>Data Dictionary</h2>
+          <p>A <em>data dictionary</em> stores metadata — descriptions of each table, column, type, constraint, and relationship. It helps designers and DBAs to maintain consistency and documentation.</p>
+          <p>Example entries: table name, column name, data type, default value, allowed range, description.</p>
+        </section>
+
+        <section id="dbms" class="card">
+          <h2>Database Management System (DBMS)</h2>
+          <h3>Introduction</h3>
+          <p>DBMS is software to define, create, maintain and control access to databases. Examples: MySQL, PostgreSQL, Oracle, SQL Server.</p>
+          <h3>Objectives</h3>
+          <ul>
+            <li>Provide efficient and reliable access to data</li>
+            <li>Reduce data redundancy and enforce integrity</li>
+            <li>Support concurrent multi-user access</li>
+            <li>Implement security and backup mechanisms</li>
+          </ul>
+          <h3>Advantages</h3>
+          <ul>
+            <li>Centralized data management</li>
+            <li>Improved data sharing and security</li>
+            <li>Data integrity and consistency</li>
+          </ul>
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>Cost of DBMS software and hardware</li>
+            <li>Complexity and need for skilled administrators</li>
+            <li>Potential single point of failure (unless distributed)</li>
+          </ul>
+        </section>
+
+        <section id="models" class="card">
+          <h2>Types of Database Models</h2>
+          <div class="grid">
+            <div>
+              <h3>Hierarchical Model</h3>
+              <p>Organizes data in a tree-like structure (parent-child). Fast for hierarchical data but inflexible for many-to-many relationships.</p>
+            </div>
+            <div>
+              <h3>Network Model</h3>
+              <p>Allows multiple parent records; modeled as graph. More flexible but complex to design and query.</p>
+            </div>
+            <div>
+              <h3>Relational Model</h3>
+              <p>Represents data as tables with rows and columns. Uses keys and relational algebra; basis for SQL.</p>
+            </div>
+            <div>
+              <h3>Entity-Relational (ER)</h3>
+              <p>Conceptual modeling technique used in design phase to capture entities, attributes and relationships before mapping to tables.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="integrity" class="card">
+          <h2>Integrity Constraints &amp; Types</h2>
+          <ul>
+            <li><strong>Domain Constraint:</strong> Values must be from an allowed set or type.</li>
+            <li><strong>Entity Integrity:</strong> Primary key values must be unique and not NULL.</li>
+            <li><strong>Referential Integrity:</strong> Foreign keys must reference existing primary key values or be NULL if allowed.</li>
+            <li><strong>Key Constraints:</strong> Candidate keys, primary keys, alternate keys, composite keys.</li>
+          </ul>
+          <p class="small">Example: If <code>Dept(id)</code> exists, <code>Student(dept_id)</code> must reference an existing <code>Dept.id</code>.</p>
+        </section>
+
+        <section id="normalization" class="card">
+          <h2>Normalization</h2>
+          <h3>Introduction</h3>
+          <p>Normalization is the process of organizing database tables to reduce redundancy and improve data integrity by applying normal forms.</p>
+          <h3>Normal Forms (NEB focus)</h3>
+          <ul>
+            <li><strong>1NF:</strong> Atomic values — no repeating groups; each column contains atomic values.</li>
+            <li><strong>2NF:</strong> In 1NF and no partial dependency on a part of a composite key (applies to tables with composite PK).</li>
+            <li><strong>3NF:</strong> In 2NF and no transitive dependency — non-key attributes depend only on the key.</li>
+          </ul>
+          <h3>Advantages</h3>
+          <ul>
+            <li>Reduced redundancy</li>
+            <li>Better data consistency</li>
+            <li>Easier maintenance</li>
+          </ul>
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>More joins required in queries</li>
+            <li>Potential performance trade-offs</li>
+          </ul>
+        </section>
+
+        <section id="centralized" class="card">
+          <h2>Centralized vs Distributed Database</h2>
+          <h3>Introduction</h3>
+          <p><strong>Centralized</strong>: All data stored at a single location. <strong>Distributed</strong>: Data is stored across multiple sites but appears as a single database to users.</p>
+          <div class="grid">
+            <div>
+              <h3>Advantages of Centralized</h3>
+              <ul>
+                <li>Simple management</li>
+                <li>Strong consistency</li>
+                <li>Lower redundancy</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Advantages of Distributed</h3>
+              <ul>
+                <li>Local autonomy and faster local access</li>
+                <li>Scalability and fault tolerance</li>
+                <li>Geographic distribution for availability</li>
+              </ul>
+            </div>
+          </div>
+          <h3>Disadvantages &amp; Comparison</h3>
+          <p>Distributed systems are more complex (distributed transactions, synchronization), while centralized systems can become a bottleneck and single point of failure.</p>
+
+          <div class="diagram">
+            <!-- simple diagram -->
+            <svg viewBox="0 0 800 240" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="784" height="224" rx="10" fill="#061424"/>
+              <text x="120" y="36" fill="#a0dff0" font-size="14">Centralized</text>
+              <circle cx="120" cy="90" r="20" fill="#22d3ee"/>
+              <text x="100" y="150" fill="#cfe6fa" font-size="12">DB Server</text>
+              <circle cx="60" cy="170" r="8" fill="#a78bfa"/>
+              <circle cx="120" cy="170" r="8" fill="#a78bfa"/>
+              <circle cx="180" cy="170" r="8" fill="#a78bfa"/>
+              <line x1="60" y1="170" x2="120" y2="90" stroke="#94a3b8"/>
+              <line x1="120" y1="170" x2="120" y2="90" stroke="#94a3b8"/>
+              <line x1="180" y1="170" x2="120" y2="90" stroke="#94a3b8"/>
+
+              <text x="520" y="36" fill="#a0dff0" font-size="14">Distributed</text>
+              <circle cx="520" cy="86" r="14" fill="#a78bfa"/>
+              <circle cx="580" cy="86" r="14" fill="#a78bfa"/>
+              <circle cx="640" cy="86" r="14" fill="#a78bfa"/>
+              <line x1="520" y1="86" x2="580" y2="86" stroke="#94a3b8"/>
+              <line x1="580" y1="86" x2="640" y2="86" stroke="#94a3b8"/>
+              <text x="560" y="110" fill="#cfe6fa" font-size="12">DB Nodes / Sites</text>
+            </svg>
+          </div>
+        </section>
+
+        <section id="security" class="card">
+          <h2>Database Security</h2>
+          <h3>Introduction</h3>
+          <p>Security ensures confidentiality, integrity and availability (CIA) of data.</p>
+          <h3>Challenges</h3>
+          <ul>
+            <li>Unauthorized access</li>
+            <li>SQL Injection and other input attacks</li>
+            <li>Insider threats and misconfiguration</li>
+          </ul>
+          <h3>Security Measures</h3>
+          <ul>
+            <li>Authentication &amp; authorization (least privilege)</li>
+            <li>Use prepared statements / input validation</li>
+            <li>Encryption at rest &amp; in transit</li>
+            <li>Audit logging and regular backups</li>
+          </ul>
+        </section>
+
+        <section id="dba" class="card">
+          <h2>DBA &amp; Roles of DBA</h2>
+          <p>DBA (Database Administrator) is responsible for installing, configuring, securing, tuning and maintaining DBMS systems.</p>
+          <ul>
+            <li>Schema design and normalization guidance</li>
+            <li>User management and security policies</li>
+            <li>Backup, recovery and high availability planning</li>
+            <li>Performance tuning and capacity planning</li>
+          </ul>
+        </section>
+
+        <section id="er" class="card">
+          <h2>ER Diagrams</h2>
+          <p><strong>Entity</strong>: object or thing (e.g., Student). <strong>Attributes</strong>: properties (e.g., name, roll). <strong>Relationships</strong>: associations between entities.</p>
+          <h3>Cardinality &amp; Degree</h3>
+          <p>Cardinality: 1:1, 1:N, M:N. Degree: number of entity types in relationship (binary, ternary).</p>
+          <h3>Symbols</h3>
+          <ul>
+            <li>Rectangle: Entity</li>
+            <li>Ellipse: Attribute</li>
+            <li>Diamond: Relationship</li>
+            <li>Underline: Key Attribute</li>
+            <li>Crow's foot: Many (N)</li>
+          </ul>
+          <div class="diagram">
+            <!-- simple ER example: Student - Enroll - Course -->
+            <svg viewBox="0 0 700 220" width="100%" height="200">
+              <rect x="30" y="40" width="140" height="60" rx="6" fill="#062033" stroke="#2aa6c2"/>
+              <text x="60" y="75" fill="#dff8ff">Student</text>
+
+              <rect x="280" y="40" width="120" height="60" rx="6" fill="#062033" stroke="#a78bfa"/>
+              <text x="305" y="75" fill="#dff8ff">Enroll</text>
+
+              <rect x="520" y="40" width="140" height="60" rx="6" fill="#062033" stroke="#22d3ee"/>
+              <text x="560" y="75" fill="#dff8ff">Course</text>
+
+              <line x1="170" y1="70" x2="280" y2="70" stroke="#94a3b8"/>
+              <line x1="400" y1="70" x2="520" y2="70" stroke="#94a3b8"/>
+              <text x="200" y="95" fill="#a7cfe0" font-size="12">1:N</text>
+              <text x="430" y="95" fill="#a7cfe0" font-size="12">N:1</text>
+            </svg>
+          </div>
+        </section>
+
+        <section id="sql" class="card">
+          <h2>SQL (DDL &amp; DML)</h2>
+          <h3>DDL (Data Definition Language)</h3>
+          <pre><code>CREATE TABLE Student (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) UNIQUE,
+  grade INT
+);
+</code></pre>
+          <h3>DML (Data Manipulation Language) &amp; Constraints</h3>
+          <pre><code>-- Insert
+INSERT INTO Student (name, email, grade) VALUES ('Ram', 'ram@example.com', 78);
+
+-- Select with WHERE and operators
+SELECT name, grade FROM Student
+WHERE grade >= 60 AND (email IS NOT NULL)
+ORDER BY grade DESC;
+</code></pre>
+          <h3>Joins</h3>
+          <pre><code>-- INNER JOIN
+SELECT s.name, d.dept_name
+FROM Student s
+INNER JOIN Dept d ON s.dept_id = d.id;
+
+-- LEFT JOIN
+SELECT s.name, d.dept_name
+FROM Student s
+LEFT JOIN Dept d ON s.dept_id = d.id;
+
+-- RIGHT JOIN
+SELECT s.name, d.dept_name
+FROM Student s
+RIGHT JOIN Dept d ON s.dept_id = d.id;
+
+-- FULL OUTER JOIN (if supported)
+SELECT s.name, d.dept_name
+FROM Student s
+FULL OUTER JOIN Dept d ON s.dept_id = d.id;
+</code></pre>
+        </section>
+
+        <!-- C Programming -->
+        <section id="functions" class="card">
+          <h2>C Programming — Functions</h2>
+          <h3>Introduction &amp; Syntax</h3>
+          <p>Functions divide programs into sub-tasks. Basic syntax:</p>
+          <pre><code>return_type function_name(parameter_list) {
+  // body
+  return value; // if non-void
+}
+</code></pre>
+          <h3>Components</h3>
+          <ul>
+            <li>Prototype / Declaration</li>
+            <li>Definition / Body</li>
+            <li>Function call / Invocation</li>
+            <li>Return statement</li>
+          </ul>
+          <h3>Types of functions</h3>
+          <ul>
+            <li>Library functions (printf, scanf)</li>
+            <li>User-defined functions</li>
+          </ul>
+          <h3>Passing arguments</h3>
+          <p>Call by value: passes copy. Call by reference: pass address (pointer).</p>
+          <pre><code>// Call by value
+void inc(int x) { x++; }
+
+// Call by reference
+void inc_ptr(int *x) { (*x)++; }
+</code></pre>
+        </section>
+
+        <section id="structure-union" class="card">
+          <h2>Structure &amp; Union</h2>
+          <h3>Structure</h3>
+          <pre><code>struct Book {
+  int id;
+  char title[60];
+  float price;
+};
+
+struct Book b = {1, "DBMS", 599.99};
+printf("%s - %.2f", b.title, b.price);
+</code></pre>
+          <h3>Nested &amp; Array of Structures</h3>
+          <pre><code>struct Date { int d,m,y; };
+struct Student { int id; char name[30]; struct Date dob; };
+struct Student class[30];
+</code></pre>
+          <h3>Union</h3>
+          <pre><code>union Data { int i; float f; char s[10]; } u;
+// only one member is valid at a time (shares memory)
+</code></pre>
+          <p>Comparison: structure stores all members separately; union overlays members to save space.</p>
+        </section>
+
+        <section id="pointers" class="card">
+          <h2>Pointers</h2>
+          <h3>Introduction</h3>
+          <p>Pointers store memory addresses. Use pointers for dynamic memory, arrays and call-by-reference.</p>
+          <pre><code>int a = 5; int *p = &a; printf("%d", *p);</code></pre>
+          <h3>Pointer &amp; Function</h3>
+          <pre><code>void swap(int *x, int *y) {
+  int t = *x; *x = *y; *y = t;
+}
+</code></pre>
+          <h3>Pointer with Arrays</h3>
+          <pre><code>int arr[] = {1,2,3}; int *q = arr; // &arr[0]
+printf("%d", *(q+1)); // prints 2
+</code></pre>
+          <p class="note">Careful: always initialize pointers and avoid dangling/wild pointers.</p>
+        </section>
+
+        <section id="file-handling" class="card">
+          <h2>File Handling in C</h2>
+          <h3>Concept &amp; Need</h3>
+          <p>Files provide persistent storage for data beyond program execution. C standard library offers functions to read/write files sequentially and randomly.</p>
+
+          <h3>Common Functions (purpose & syntax)</h3>
+          <ul>
+            <li><code>fopen(filename, mode)</code> — open file, returns FILE*</li>
+            <li><code>fclose(fp)</code> — close file</li>
+            <li><code>getc(fp)</code>, <code>putc(ch, fp)</code> — read/write single character</li>
+            <li><code>fprintf(fp, ...)</code>, <code>fscanf(fp, ...)</code> — formatted write/read</li>
+            <li><code>fgets(buf, n, fp)</code>, <code>fputs(str, fp)</code> — string read/write</li>
+            <li><code>fread(ptr, size, nmemb, fp)</code>, <code>fwrite(ptr, size, nmemb, fp)</code> — block read/write</li>
+            <li><code>remove(filename)</code>, <code>rename(old, new)</code> — file operations</li>
+          </ul>
+
+          <h3>Random Access</h3>
+          <ul>
+            <li><code>fseek(fp, offset, whence)</code> — move file pointer</li>
+            <li><code>ftell(fp)</code> — get current position</li>
+            <li><code>rewind(fp)</code> — set position to beginning</li>
+          </ul>
+
+          <h3>Opening Modes</h3>
+          <p><code>r, r+, w, w+, a, a+</code> — read/write/append and combinations.</p>
+
+          <h3>Typical Steps</h3>
+          <ol>
+            <li>Declare FILE* pointer</li>
+            <li>Open file with appropriate mode</li>
+            <li>Perform read/write operations</li>
+            <li>Close file</li>
+          </ol>
+
+          <pre><code>// Example: write then read
+FILE *fp = fopen("note.txt", "w");
+if (fp) { fputs("Hello NEB!\n", fp); fclose(fp); }
+
+fp = fopen("note.txt", "r");
+char buf[64]; if (fp) { fgets(buf, sizeof(buf), fp); puts(buf); fclose(fp); }
+</code></pre>
+
+        </section>
+
+        <section id="typedef" class="card">
+          <h2>typedef Keyword in C</h2>
+          <p><code>typedef</code> creates an alias for an existing type to improve readability.</p>
+          <pre><code>typedef unsigned long ulong;
+typedef struct { int x,y; } Point;
+Point p = {2,3};
+</code></pre>
+        </section>
+
+        <footer class="card small">
+          Study resource aligned to NEB syllabus • Use for learning & classroom revision
+        </footer>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>
